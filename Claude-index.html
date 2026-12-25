@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101322">
+  <title>Gem2Claude Studio</title>
+  <link rel="stylesheet" href="Claude-style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#"><span class="brand-mark">✦</span><span>Gem2Claude <b>Studio</b></span></a>
+      <span class="local-tag">LOCAL-FIRST · NO API KEY</span>
+    </header>
+    <section class="hero">
+      <p class="eyebrow">YOUR AI WORKFLOW, REBUILT</p>
+      <h1>Turn Gemini Gems into<br><span>Claude Code skills.</span></h1>
+      <p class="sub">Convert your Gem instructions into reusable Claude Code skill files, then download and add them to your project.</p>
+    </section>
+    <section class="workspace">
+      <div class="panel">
+        <div class="panel-head"><div><span class="step">01</span><h2>Gem instructions</h2></div><span class="hint">Paste your Gem prompt</span></div>
+        <label for="gemName">Gem / skill name</label>
+        <input id="gemName" maxlength="60" placeholder="e.g. Study Coach">
+        <label for="gemDescription">Short description <small>(optional)</small></label>
+        <input id="gemDescription" maxlength="180" placeholder="What should this skill help Claude do?">
+        <label for="gemInstructions">Instructions</label>
+        <textarea id="gemInstructions" rows="12" placeholder="Paste the full instructions from your Gemini Gem here..."></textarea>
+        <div class="actions"><button id="convertBtn" class="primary">Convert to SKILL.md <span>→</span></button><button id="exampleBtn" class="ghost">Load example</button></div>
+      </div>
+      <div class="panel output-panel">
+        <div class="panel-head"><div><span class="step">02</span><h2>Claude Code skill</h2></div><span class="hint">Markdown preview</span></div>
+        <div id="status" class="status">Your converted skill will appear here.</div>
+        <pre id="output" class="output"><code># Your skill is waiting
+Paste your Gemini Gem instructions, then select Convert.</code></pre>
+        <div class="actions"><button id="downloadBtn" class="primary" disabled>Download SKILL.md ↓</button><button id="copyBtn" class="ghost" disabled>Copy</button></div>
+      </div>
+    </section>
+    <section class="guide">
+      <h2>Install in Claude Code</h2>
+      <p>Put the downloaded file in a skill folder inside your project:</p>
+      <pre><code>your-project/
+└── .claude/
+    └── skills/
+        └── study-coach/
+            └── SKILL.md</code></pre>
+      <p class="note">This tool converts instructions you provide. It does not sign in to Gemini, fetch private Gems, or connect to Claude. Review the generated skill before using it.</p>
+    </section>
+    <footer>Gem2Claude Studio <span>•</span> Built for your own workflows</footer>
+  </main>
+  <script src="Claude-app.js"></script>
+</body>
+</html>
